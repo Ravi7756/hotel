@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Hotel</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f4f4;
+}
+
+header{
+    background:#222;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    background:#ff6600;
+    padding:10px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    margin:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+section{
+    padding:40px;
+}
+
+.owner img{
+    width:200px;
+    border-radius:10px;
+}
+
+.gallery img{
+    width:250px;
+    margin:10px;
+    border-radius:10px;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Welcome To My Hotel</h1>
+<p>Best Food & Stay</p>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#owner">Owner</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+<h2>About Our Hotel</h2>
+<p>Our hotel provides delicious food and comfortable stay. We welcome all guests with great hospitality.</p>
+</section>
+
+<section id="owner" class="owner">
+<h2>Hotel Owner</h2>
+
+<input type="file" accept="image/*" onchange="loadOwner(event)">
+<br><br>
+<img id="ownerPhoto" src="" alt="Owner Photo">
+
+</section>
+
+<section id="gallery" class="gallery">
+<h2>Hotel Photos</h2>
+
+<input type="file" accept="image/*" multiple onchange="loadGallery(event)">
+<br><br>
+
+<div id="photos"></div>
+
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>📍 Address: Your Hotel Address</p>
+<p>📞 Phone: 9876543210</p>
+</section>
+
+<footer>
+<p>© 2026 My Hotel</p>
+</footer>
+
+<script>
+
+function loadOwner(event){
+    document.getElementById("ownerPhoto").src =
+    URL.createObjectURL(event.target.files[0]);
+}
+
+function loadGallery(event){
+    let container = document.getElementById("photos");
+
+    for(let i=0;i<event.target.files.length;i++){
+        let img = document.createElement("img");
+        img.src = URL.createObjectURL(event.target.files[i]);
+        container.appendChild(img);
+    }
+}
+
+</script>
+
+</body>
+</html>
